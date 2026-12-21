@@ -1,0 +1,169 @@
+{
+  "created_utc": "2026-12-21T09:25:08Z",
+  "env": {
+    "cpu_count": 16,
+    "cuda_available": true,
+    "cudnn_version": 92801,
+    "device_count": 1,
+    "devices": [
+      {
+        "capability": "8.9",
+        "index": 0,
+        "l2_cache_bytes": 33554432,
+        "major": 8,
+        "memory_bus_width_bits": 128,
+        "memory_clock_rate_khz": 8001000,
+        "memory_peak_gbps": 256.032,
+        "minor": 9,
+        "multi_processor_count": 24,
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "nvidia_smi_driver_version": "620.73.04",
+        "nvidia_smi_memory_clock_mhz": 8001,
+        "nvidia_smi_pcie_link_gen": 4,
+        "nvidia_smi_pcie_link_width": 8,
+        "total_memory_bytes": 8230141952
+      }
+    ],
+    "hostname": "mobilis",
+    "nccl_version": "2.32.3",
+    "peer_access": {},
+    "platform": "Linux-7.3.6-zen1-1-zen-x86_64-with-glibc2.44",
+    "python_version": "3.12.16",
+    "torch_cuda_version": "13.2",
+    "torch_version": "2.16.0+cu132"
+  },
+  "memory": {
+    "copy_rw_gbps": 214.91203453333065,
+    "dtype": "float16",
+    "iters": 20,
+    "one_way_gbps": 107.45601726666533,
+    "pct_peak_rw": 83.93952104945112,
+    "peak_gbps": 256.032,
+    "size_mb": 256.0,
+    "time_ms": 2.4980960845947267
+  },
+  "mode": "local_single_gpu",
+  "overlap": {
+    "compute_only_ms": 5.274623870849609,
+    "config": {
+      "batch_per_chunk": 256,
+      "chunks": 16,
+      "compute": "two GEMMs per chunk with SiLU activation",
+      "dtype": "float16",
+      "hidden_dim": 2048,
+      "intermediate_dim": 4096,
+      "iters": 10,
+      "seed": 7,
+      "warmup_iters": 3
+    },
+    "d2d": {
+      "comm_achieved_gbps": 215.74812317187977,
+      "comm_bytes": 603459584,
+      "comm_ms": 5.5941120147705075,
+      "comm_pct_peak": 84.26607735434625,
+      "comm_peak_gbps": 256.032,
+      "compute_ms": 5.274623870849609,
+      "iters": 10,
+      "name": "d2d",
+      "overlap_efficiency": 0.16311092834329458,
+      "overlapped_comm_stream_ms": 7.222112035751342,
+      "overlapped_compute_stream_ms": 9.954886436462402,
+      "overlapped_median_ms": 9.87440013885498,
+      "overlapped_ms": 9.956275081634521,
+      "overlapped_samples_ms": [
+        9.785663604736328,
+        9.76476764678955,
+        9.720128059387207,
+        9.955327987670898,
+        9.793472290039062,
+        10.378239631652832,
+        10.275615692138672,
+        10.081279754638672,
+        9.782272338867188,
+        10.025983810424805
+      ],
+      "serial_ms": 10.271619415283203,
+      "speedup_vs_serial": 1.031672922961959,
+      "time_saved_ms": 0.9124608039855957,
+      "transfer_bytes_counted": 1206919168,
+      "warmup_iters": 3
+    },
+    "formula": "overlap_efficiency = (compute + comm - overlapped) / max(compute, comm)",
+    "pinned_h2d": {
+      "comm_achieved_gbps": 13.37019065716257,
+      "comm_bytes": 70639616,
+      "comm_ms": 5.283366394042969,
+      "comm_pct_peak": 84.86937428862959,
+      "comm_peak_gbps": 15.753846153846155,
+      "compute_ms": 5.274623870849609,
+      "iters": 10,
+      "name": "pinned_h2d",
+      "overlap_efficiency": 0.7906825170317344,
+      "overlapped_comm_stream_ms": 6.369792032241821,
+      "overlapped_compute_stream_ms": 5.429004716873169,
+      "overlapped_median_ms": 6.347743988037109,
+      "overlapped_ms": 6.380524826049805,
+      "overlapped_samples_ms": [
+        6.316927909851074,
+        6.402048110961914,
+        6.355967998504639,
+        6.319968223571777,
+        6.3258562088012695,
+        6.323200225830078,
+        6.33951997756958,
+        6.383391857147217,
+        6.525023937225342,
+        6.513343811035156
+      ],
+      "serial_ms": 10.21948471069336,
+      "speedup_vs_serial": 1.6016683563349228,
+      "time_saved_ms": 4.1774654388427725,
+      "transfer_bytes_counted": 70639616,
+      "warmup_iters": 3
+    }
+  },
+  "peak_assumptions": {
+    "measured_device_memory_peak_gbps": 256.032,
+    "measured_pcie_peak_gbps": 15.753846153846155,
+    "rtx4060_laptop_gddr6": {
+      "formula": "8.001 GHz memory clock * 2 (DDR) * 128 bits / 8",
+      "note": "RTX 4060 Laptop GPU: 128-bit GDDR6 at 8.001 GHz memory clock (16 Gbps effective), 256.03 GB/s theoretical device memory bandwidth. Single-GPU overlap uses on-device and pinned host transfers, so the device memory ceiling applies to D2D and the PCIe Gen4 x8 ceiling applies to pinned H2D.",
+      "one_way_gbps": 256.032
+    },
+    "rtx4060_laptop_pcie_gen4_x8": {
+      "bidirectional_gbps": 31.50769230769231,
+      "formula": "16.0 GT/s * 8 lanes * (128/130) / 8",
+      "note": "Measured link on the test laptop: PCIe Gen4 x8.",
+      "one_way_gbps": 15.753846153846155
+    },
+    "t4_pcie_gen3_x16": {
+      "bidirectional_gbps": 31.50769230769231,
+      "formula": "8.0 GT/s * 16 lanes * (128/130) / 8",
+      "note": "Tesla T4 is PCIe Gen3 x16. Collective bus bandwidth counts bytes sent per rank, which is one direction, so it is compared against the one-way ceiling.",
+      "one_way_gbps": 15.753846153846155
+    }
+  },
+  "schema_version": 1,
+  "summary": {
+    "d2d_overlap_efficiency": 0.16311092834329458,
+    "memory_copy_rw_gbps": 214.91203453333065,
+    "memory_pct_peak_rw": 83.93952104945112,
+    "pinned_h2d_overlap_efficiency": 0.7906825170317344
+  },
+  "triton": {
+    "available": true,
+    "block_size": 1024,
+    "correctness_ok": true,
+    "dtype": "float16",
+    "effective_gbps": 229.97777150491987,
+    "iters": 20,
+    "kernel": "silu_mul",
+    "max_abs_diff": 0.00390625,
+    "memory_peak_gbps": 256.032,
+    "n_elements": 16777216,
+    "num_warps": 4,
+    "pct_peak": 89.82383901423255,
+    "time_ms": 0.43770880699157716,
+    "triton_version": "3.9.0"
+  }
+}

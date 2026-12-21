@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nccl-moe-bench"
+version = "0.1.0"
+description = "NCCL collective, MoE all-to-all, and compute/communication overlap benchmarks with roofline analysis"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1"]
+
+[project.optional-dependencies]
+triton = ["triton>=3.0"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["nccl_moe_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
