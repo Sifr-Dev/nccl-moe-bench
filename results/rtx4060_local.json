@@ -24,7 +24,7 @@
         "total_memory_bytes": 8230141952
       }
     ],
-    "hostname": "mobilis",
+    "hostname": "local-workstation",
     "nccl_version": "2.32.3",
     "peer_access": {},
     "platform": "Linux-7.3.6-zen1-1-zen-x86_64-with-glibc2.44",
